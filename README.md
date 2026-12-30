@@ -9,8 +9,9 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 - AI-powered monster generation using OpenAI's GPT and DALL-E
 - Real-time leaderboard and monster carousel
 - User authentication with Clerk
-- Backend powered by Convex, including database and file storage
-- Automatic monster generation every 5 minutes using Convex cron jobs
+- Neon Postgres database with Drizzle ORM
+- Monster images stored in Vercel Blob, with a copy of every image in `backups/monster-images`
+- Monster generation through a protected route (`/api/cron/generate-monster`)
 - User voting system (authenticated users only)
 
 ![Dashboard](/assets/dashboard.png?height=600&width=800)
@@ -19,11 +20,10 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 
 - **Frontend**: Next.js
 - **Authentication**: Clerk
-- **Backend**: Convex
+- **Hosting**: Vercel
 - **AI Services**: OpenAI (GPT for text generation, DALL-E for image generation)
-- **Database**: Convex Database
-- **File Storage**: Convex Storage
-- **Scheduled Tasks**: Convex Cron Jobs
+- **Database**: Neon Postgres with Drizzle ORM
+- **File Storage**: Vercel Blob
 
 ## How It Works
 
@@ -35,13 +35,14 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 
 2. **Data Storage**:
 
-   - Generated monsters and their metadata are stored in the Convex database
-   - Monster images are stored in Convex's storage backend
+   - Generated monsters and their metadata are stored in Neon Postgres
+   - Monster images are stored in Vercel Blob
+   - `backups/monster-images` holds a copy of each image, named by monster ID
 
 3. **User Interface**:
 
    - The app displays a leaderboard and a carousel of generated monsters
-   - New monsters are automatically created every 5 minutes using Convex cron jobs
+   - A new monster is created by a `GET` request to `/api/cron/generate-monster` with the header `Authorization: Bearer $CRON_SECRET`. No schedule calls it at the moment
 
 4. **User Interaction**:
    - Users must authenticate using Clerk to participate
@@ -59,10 +60,10 @@ To run this project locally, follow these steps:
    cd monster-research-inc
    ```
 
-2. Install dependencies:
+2. Install dependencies (Node 24 and pnpm):
 
    ```
-   npm install
+   pnpm install
    ```
 
 3. Set up environment variables:
@@ -72,16 +73,26 @@ To run this project locally, follow these steps:
    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
    CLERK_SECRET_KEY=your_clerk_secret_key
    OPENAI_API_KEY=your_openai_api_key
-   CONVEX_DEPLOYMENT=your_convex_deployment_url
+   DATABASE_URL=your_neon_connection_string
+   BLOB_READ_WRITE_TOKEN=your_vercel_blob_token
+   CRON_SECRET=a_random_secret
    ```
 
-4. Start the development server:
+   With access to the Vercel project, `vercel env pull .env.local` writes all of them.
+
+4. Create the database tables:
 
    ```
-   npm run dev
+   pnpm db:migrate
    ```
 
-5. Open `http://localhost:3000` in your browser to see the application.
+5. Start the development server:
+
+   ```
+   pnpm dev
+   ```
+
+6. Open `http://localhost:3000` in your browser to see the application.
 
 ## Contributing
 
@@ -103,7 +114,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Shoutout to the amazing APIs and services that made this project possible:
   - OpenAI
   - Clerk
-  - Convex
+  - Neon
+  - Vercel
   - Next.js
   - ChatGPT to help create better prompts
   - v0.dev for making the UI much easier and faster to create

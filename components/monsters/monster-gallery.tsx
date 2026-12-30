@@ -1,9 +1,8 @@
 'use client';
 
-import { useEffect, useState, useCallback } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
 import {
   Carousel,
+  type CarouselApi,
   CarouselContent,
   CarouselItem,
   CarouselNext,
@@ -18,80 +17,67 @@ import {
   PaginationNext,
   PaginationPrevious
 } from '@/components/ui/pagination';
-import { useQuery } from 'convex/react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
+
 import MonsterCard from '@/components/monsters/monster-card';
-import MonsterLeaderboard from '@/components/monsters/monster-leaderboard';
-import { api } from '@/convex/_generated/api';
-import { type CarouselApi } from '@/components/ui/carousel';
-import _ from 'lodash';
+import type { MonsterSummary } from '@/lib/monsters';
 
-export default function MonsterGallery() {
-  const monsters = useQuery(api.monsters.top50monsters);
-
+export default function MonsterGallery({
+  monsters
+}: {
+  monsters: MonsterSummary[];
+}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
   const requestedMonsterId = searchParams.get('slide') || '';
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const findMonsterIndex = useCallback(
-    (id: string) => {
-      return monsters?.findIndex((monster) => monster._id === id) ?? -1;
+  const subscribe = useCallback(
+    (notify: () => void) => {
+      carouselApi?.on('select', notify);
+      return () => {
+        carouselApi?.off('select', notify);
+      };
     },
-    [monsters]
+    [carouselApi]
+  );
+  const currentSlide = useSyncExternalStore(
+    subscribe,
+    () => carouselApi?.selectedScrollSnap() ?? 0,
+    () => 0
   );
 
   useEffect(() => {
-    const initializeCarousel = async () => {
-      if (carouselApi && monsters) {
-        let index = findMonsterIndex(requestedMonsterId);
-        if (index === -1) {
-          index = 1;
-          carouselApi.scrollTo(index, true);
-          setCurrentSlide(index);
-        }
-        if (index !== -1) {
-          carouselApi.scrollTo(index, true);
-          setCurrentSlide(index);
-        } else {
-          carouselApi.scrollTo(0, true);
-          setCurrentSlide(0);
-        }
+    if (!carouselApi) return;
+
+    const requested = monsters.findIndex(
+      (monster) => monster.id === requestedMonsterId
+    );
+    carouselApi.scrollTo(requested === -1 ? 1 : requested, true);
+  }, [carouselApi, monsters, requestedMonsterId]);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const onSelect = () => {
+      const selectedMonsterId = monsters[carouselApi.selectedScrollSnap()]?.id;
+      if (selectedMonsterId) {
+        router.push(`?slide=${selectedMonsterId}`, { scroll: false });
       }
     };
 
-    initializeCarousel();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [carouselApi, monsters, requestedMonsterId, findMonsterIndex]);
-
-  useEffect(() => {
-    if (carouselApi) {
-      const onSelect = () => {
-        const selectedIndex = carouselApi.selectedScrollSnap();
-        setCurrentSlide(selectedIndex);
-        const selectedMonsterId = monsters?.[selectedIndex]?._id;
-        if (selectedMonsterId) {
-          router.push(`?slide=${selectedMonsterId}`, { scroll: false });
-        }
-      };
-
-      carouselApi.on('select', onSelect);
-      return () => {
-        carouselApi.off('select', onSelect);
-      };
-    }
+    carouselApi.on('select', onSelect);
+    return () => {
+      carouselApi.off('select', onSelect);
+    };
   }, [carouselApi, router, monsters]);
 
   const handlePaginationClick = (index: number) => {
-    if (carouselApi) {
-      carouselApi.scrollTo(index);
-    }
+    carouselApi?.scrollTo(index);
   };
 
   const renderPaginationItems = () => {
-    if (!monsters) return null;
-
     const items = [];
     const totalPages = monsters.length;
     const maxVisiblePages = 5;
@@ -161,59 +147,44 @@ export default function MonsterGallery() {
     return items;
   };
 
-  return (
-    <div className='container mx-auto flex flex-col space-y-8 p-8'>
-      <div className='flex flex-col md:flex-row md:space-x-8'>
-        <div className='mb-8 w-full md:mb-0 md:w-1/3'>
-          <MonsterLeaderboard />
-        </div>
+  if (monsters.length === 0) return null;
 
-        <div className='w-full md:w-2/3'>
-          {monsters && monsters.length > 0 && (
-            <>
-              <Carousel
-                setApi={setCarouselApi}
-                className='mx-auto w-full max-w-2xl'
-              >
-                <CarouselContent>
-                  {_.orderBy(monsters, '_creationTime').map(
-                    (monster, index) => (
-                      <CarouselItem key={monster._id}>
-                        <MonsterCard monster={monster} />
-                      </CarouselItem>
-                    )
-                  )}
-                </CarouselContent>
-                <CarouselPrevious variant='default' />
-                <CarouselNext variant='default' />
-              </Carousel>
-              <div className='mt-4 flex justify-center'>
-                <Pagination>
-                  <PaginationContent>
-                    <PaginationItem>
-                      <PaginationPrevious
-                        onClick={() =>
-                          handlePaginationClick(Math.max(0, currentSlide - 1))
-                        }
-                      />
-                    </PaginationItem>
-                    {renderPaginationItems()}
-                    <PaginationItem>
-                      <PaginationNext
-                        onClick={() =>
-                          handlePaginationClick(
-                            Math.min(monsters.length - 1, currentSlide + 1)
-                          )
-                        }
-                      />
-                    </PaginationItem>
-                  </PaginationContent>
-                </Pagination>
-              </div>
-            </>
-          )}
-        </div>
+  return (
+    <>
+      <Carousel setApi={setCarouselApi} className='mx-auto w-full max-w-2xl'>
+        <CarouselContent>
+          {monsters.map((monster) => (
+            <CarouselItem key={monster.id}>
+              <MonsterCard monster={monster} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <CarouselPrevious variant='default' />
+        <CarouselNext variant='default' />
+      </Carousel>
+      <div className='mt-4 flex justify-center'>
+        <Pagination>
+          <PaginationContent>
+            <PaginationItem>
+              <PaginationPrevious
+                onClick={() =>
+                  handlePaginationClick(Math.max(0, currentSlide - 1))
+                }
+              />
+            </PaginationItem>
+            {renderPaginationItems()}
+            <PaginationItem>
+              <PaginationNext
+                onClick={() =>
+                  handlePaginationClick(
+                    Math.min(monsters.length - 1, currentSlide + 1)
+                  )
+                }
+              />
+            </PaginationItem>
+          </PaginationContent>
+        </Pagination>
       </div>
-    </div>
+    </>
   );
 }
