@@ -1,10 +1,12 @@
-import { unstable_flag as flag } from '@vercel/flags/next';
+import { flag } from 'flags/next';
 
-export const paginateMonstersFlag = flag({
+export const paginateMonstersFlag = flag<boolean>({
   key: 'paginate-monsters',
   defaultValue: false,
   description: 'Use paginated monster query to get more results',
-  decide: async () => false
+  options: [
+    { value: false, label: 'Off' },
+    { value: true, label: 'On' }
+  ],
+  decide: () => false
 });
-
-export const precomputeFlags = [paginateMonstersFlag] as const;

@@ -1,25 +1,21 @@
-'use client';
-
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 import Image from 'next/image';
 import Link from 'next/link';
-import _ from 'lodash';
-import { api } from '@/convex/_generated/api';
+import type { MonsterSummary } from '@/lib/monsters';
 import monsterPlaceholder from '@/assets/monster-placeholder-loading.png';
-import { useQuery } from 'convex/react';
 
-export default function MonsterLeaderboard() {
-  const monsters = useQuery(api.monsters.top50monsters, {});
-
+export default function MonsterLeaderboard({
+  monsters
+}: {
+  monsters: MonsterSummary[];
+}) {
   const sortedMonsters = monsters
-    ?.sort(
+    .toSorted(
       (a, b) =>
         b.safeVotes - b.dangerousVotes - (a.safeVotes - a.dangerousVotes)
     )
     .slice(0, 10);
-
-  const sortedByCreationDate = _.orderBy(monsters, '_creationTime');
 
   return (
     <Card className='mx-auto w-full max-w-md'>
@@ -29,33 +25,28 @@ export default function MonsterLeaderboard() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        {sortedMonsters?.map((monster, index) => {
-          return (
-            <Link key={monster._id} href={`?slide=${monster._id}`}>
-              <div
-                key={monster._id}
-                className='mb-4 flex items-center space-x-4'
-              >
-                <div className='text-2xl font-bold'>{index + 1}.</div>
-                <div className='relative h-12 w-12'>
-                  <Image
-                    src={monster.imageUrl || monsterPlaceholder}
-                    alt={monster.name}
-                    layout='fill'
-                    objectFit='cover'
-                    className='rounded-full'
-                  />
-                </div>
-                <div className='flex-grow'>
-                  <p className='font-semibold'>{monster.name}</p>
-                  <p className='text-sm text-gray-500'>
-                    Votes: {monster.safeVotes - monster.dangerousVotes}
-                  </p>
-                </div>
+        {sortedMonsters.map((monster, index) => (
+          <Link key={monster.id} href={`?slide=${monster.id}`}>
+            <div className='mb-4 flex items-center space-x-4'>
+              <div className='text-2xl font-bold'>{index + 1}.</div>
+              <div className='relative h-12 w-12'>
+                <Image
+                  src={monster.imageUrl || monsterPlaceholder}
+                  alt={monster.name}
+                  fill
+                  sizes='48px'
+                  className='rounded-full object-cover'
+                />
               </div>
-            </Link>
-          );
-        })}
+              <div className='grow'>
+                <p className='font-semibold'>{monster.name}</p>
+                <p className='text-sm text-gray-500'>
+                  Votes: {monster.safeVotes - monster.dangerousVotes}
+                </p>
+              </div>
+            </div>
+          </Link>
+        ))}
       </CardContent>
     </Card>
   );

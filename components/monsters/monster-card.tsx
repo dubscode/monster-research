@@ -3,47 +3,40 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { ThumbsDown, ThumbsUp } from 'lucide-react';
+import { loadDossier, vote } from '@/app/actions';
 
 import { Button } from '@/components/ui/button';
-import { Id } from '@/convex/_generated/dataModel';
 import Image from 'next/image';
+import type { Monster } from '@/db/schema';
 import { MonsterDossier } from './monster-dossier';
-import { api } from '@/convex/_generated/api';
+import type { MonsterSummary } from '@/lib/monsters';
 import monsterPlaceholder from '@/assets/monster-placeholder-loading.png';
 import { track } from '@vercel/analytics';
 import { useAuth } from '@clerk/nextjs';
-import { useMutation } from 'convex/react';
 import { useState } from 'react';
 
-type MonsterCardProps = {
-  monster: {
-    _id: Id<'monsters'>;
-    name: string;
-    imageUrl?: string;
-    safeVotes: number;
-    dangerousVotes: number;
-  };
-};
-
-export default function MonsterCard({ monster }: MonsterCardProps) {
+export default function MonsterCard({ monster }: { monster: MonsterSummary }) {
   const { isSignedIn } = useAuth();
   const [showResearch, setShowResearch] = useState(false);
-
-  const voteUp = useMutation(api.monsters.voteUp);
-  const voteDown = useMutation(api.monsters.voteDown);
+  const [dossier, setDossier] = useState<Monster | null>(null);
 
   const handleVoteUp = () => {
-    isSignedIn && voteUp({ id: monster._id });
-    track('monster_voted_up', { monsterId: monster._id });
+    vote(monster.id, 'safe');
+    track('monster_voted_up', { monsterId: monster.id });
   };
 
   const handleVoteDown = () => {
-    isSignedIn && voteDown({ id: monster._id });
-    track('monster_voted_down', { monsterId: monster._id });
+    vote(monster.id, 'dangerous');
+    track('monster_voted_down', { monsterId: monster.id });
+  };
+
+  const toggleResearch = async () => {
+    setShowResearch(!showResearch);
+    if (!dossier) setDossier(await loadDossier(monster.id));
   };
 
   return (
-    <Card className='mx-auto w-full max-w-2xl border-2 border-primary/20 bg-primary/5'>
+    <Card className='border-primary/20 bg-primary/5 mx-auto w-full max-w-2xl border-2'>
       <CardHeader>
         <CardTitle className='text-center text-2xl font-bold'>
           {monster.name}
@@ -56,9 +49,9 @@ export default function MonsterCard({ monster }: MonsterCardProps) {
               <Image
                 src={monster.imageUrl || monsterPlaceholder}
                 alt={monster.name}
-                layout='fill'
-                objectFit='cover'
-                className='rounded-lg'
+                fill
+                sizes='384px'
+                className='rounded-lg object-cover'
               />
             </div>
           </DialogTrigger>
@@ -67,8 +60,9 @@ export default function MonsterCard({ monster }: MonsterCardProps) {
               <Image
                 src={monster.imageUrl || monsterPlaceholder}
                 alt={monster.name}
-                layout='fill'
-                objectFit='contain'
+                fill
+                sizes='(min-width: 768px) 768px, 100vw'
+                className='object-contain'
               />
             </div>
           </DialogContent>
@@ -76,28 +70,28 @@ export default function MonsterCard({ monster }: MonsterCardProps) {
 
         <div className='w-full text-center'>
           {!isSignedIn ? (
-            <p className='mb-2 text-sm font-semibold text-destructive'>
+            <p className='text-destructive mb-2 text-sm font-semibold'>
               You must be signed in to vote
             </p>
           ) : null}
           <div className='mb-4 flex justify-center space-x-4'>
             <Button
               className='flex flex-row items-center'
-              onClick={() => handleVoteUp()}
+              onClick={handleVoteUp}
               disabled={!isSignedIn}
             >
               <ThumbsUp className='mr-3' /> ({monster.safeVotes})
             </Button>
-            <Button onClick={() => handleVoteDown()} disabled={!isSignedIn}>
+            <Button onClick={handleVoteDown} disabled={!isSignedIn}>
               <ThumbsDown className='mr-3' /> ({monster.dangerousVotes})
             </Button>
-            <Button onClick={() => setShowResearch(!showResearch)}>
+            <Button onClick={toggleResearch}>
               {showResearch ? 'Hide' : 'Show'} Dossier
             </Button>
           </div>
         </div>
 
-        {showResearch ? <MonsterDossier monsterId={monster._id} /> : null}
+        {showResearch && dossier ? <MonsterDossier monster={dossier} /> : null}
       </CardContent>
     </Card>
   );
