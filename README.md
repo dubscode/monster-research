@@ -2,16 +2,15 @@
 
 ![Monster Example](/assets/mirthful-zephyrkin.png?height=300&width=300)
 
-Monster Research Incorporated is a Next.js application that generates, displays, and ranks unique monsters using AI. This project was created as a submission for [LWJ Web Dev Challenge Hackathon 4: Monsters!](https://www.learnwithjason.dev/blog/web-dev-challenge-hackathon-monsters).
+Monster Research Incorporated is a Next.js application that displays and ranks unique monsters that were generated with AI. This project was created as a submission for [LWJ Web Dev Challenge Hackathon 4: Monsters!](https://www.learnwithjason.dev/blog/web-dev-challenge-hackathon-monsters).
 
 ## Features
 
-- AI-powered monster generation using OpenAI's GPT and DALL-E
+- A collection of monsters generated with OpenAI's GPT and DALL-E
 - Real-time leaderboard and monster carousel
 - User authentication with Clerk
 - Neon Postgres database with Drizzle ORM
 - Monster images stored in Vercel Blob, with a copy of every image in `backups/monster-images`
-- Monster generation through a protected route (`/api/cron/generate-monster`)
 - User voting system (authenticated users only)
 
 ![Dashboard](/assets/dashboard.png?height=600&width=800)
@@ -21,7 +20,6 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 - **Frontend**: Next.js
 - **Authentication**: Clerk
 - **Hosting**: Vercel
-- **AI Services**: OpenAI (GPT for text generation, DALL-E for image generation)
 - **Database**: Neon Postgres with Drizzle ORM
 - **File Storage**: Vercel Blob
 
@@ -29,9 +27,7 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 
 1. **Monster Generation**:
 
-   - OpenAI's GPT generates structured objects with monster parameters
-   - These parameters are used to create an image generation prompt
-   - DALL-E uses this prompt to generate a unique monster image
+   - The monsters and their images were generated with OpenAI's GPT and DALL-E. The app no longer generates new ones
 
 2. **Data Storage**:
 
@@ -42,7 +38,6 @@ Monster Research Incorporated is a Next.js application that generates, displays,
 3. **User Interface**:
 
    - The app displays a leaderboard and a carousel of generated monsters
-   - A new monster is created by a `GET` request to `/api/cron/generate-monster` with the header `Authorization: Bearer $CRON_SECRET`. No schedule calls it at the moment
 
 4. **User Interaction**:
    - Users must authenticate using Clerk to participate
@@ -72,10 +67,7 @@ To run this project locally, follow these steps:
    ```
    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
    CLERK_SECRET_KEY=your_clerk_secret_key
-   OPENAI_API_KEY=your_openai_api_key
    DATABASE_URL=your_neon_connection_string
-   BLOB_READ_WRITE_TOKEN=your_vercel_blob_token
-   CRON_SECRET=a_random_secret
    ```
 
    With access to the Vercel project, `vercel env pull .env.local` writes all of them.
