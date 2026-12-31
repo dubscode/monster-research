@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T07:02:39.563Z",
+  "title": "Design System: Monster Research",
+  "extensions": {
+    "colorMeta": {
+      "candy": {
+        "role": "primary",
+        "displayName": "Candy Pink",
+        "canonical": "#ff76a8",
+        "tonalRamp": [
+          "oklch(15% 0.062 359)",
+          "oklch(26% 0.106 359)",
+          "oklch(38% 0.154 359)",
+          "oklch(49% 0.174 359)",
+          "oklch(61% 0.174 359)",
+          "oklch(72% 0.174 359)",
+          "oklch(84% 0.096 359)",
+          "oklch(95% 0.026 359)"
+        ]
+      },
+      "dream": {
+        "role": "primary",
+        "displayName": "Dream Violet",
+        "canonical": "#b99aff",
+        "tonalRamp": [
+          "oklch(15% 0.083 297)",
+          "oklch(26% 0.141 297)",
+          "oklch(38% 0.145 297)",
+          "oklch(49% 0.145 297)",
+          "oklch(61% 0.145 297)",
+          "oklch(72% 0.145 297)",
+          "oklch(84% 0.089 297)",
+          "oklch(95% 0.027 297)"
+        ]
+      },
+      "cosmic": {
+        "role": "primary",
+        "displayName": "Cosmic Blue",
+        "canonical": "#62a6ff",
+        "tonalRamp": [
+          "oklch(15% 0.052 256)",
+          "oklch(26% 0.088 256)",
+          "oklch(38% 0.130 256)",
+          "oklch(49% 0.148 256)",
+          "oklch(61% 0.148 256)",
+          "oklch(72% 0.146 256)",
+          "oklch(84% 0.080 256)",
+          "oklch(95% 0.024 256)"
+        ]
+      },
+      "wild": {
+        "role": "primary",
+        "displayName": "Wild Green",
+        "canonical": "#43d075",
+        "tonalRamp": [
+          "oklch(15% 0.040 151)",
+          "oklch(26% 0.070 151)",
+          "oklch(38% 0.102 151)",
+          "oklch(49% 0.130 151)",
+          "oklch(61% 0.164 151)",
+          "oklch(72% 0.176 151)",
+          "oklch(84% 0.176 151)",
+          "oklch(95% 0.082 151)"
+        ]
+      },
+      "storm": {
+        "role": "primary",
+        "displayName": "Storm Yellow",
+        "canonical": "#ffd326",
+        "tonalRamp": [
+          "oklch(15% 0.031 93)",
+          "oklch(26% 0.053 93)",
+          "oklch(38% 0.077 93)",
+          "oklch(49% 0.099 93)",
+          "oklch(61% 0.123 93)",
+          "oklch(72% 0.147 93)",
+          "oklch(84% 0.171 93)",
+          "oklch(95% 0.071 93)"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Plate Black",
+        "canonical": "#17120f",
+        "tonalRamp": [
+          "oklch(15% 0.010 53)",
+          "oklch(26% 0.010 53)",
+          "oklch(38% 0.010 53)",
+          "oklch(49% 0.010 53)",
+          "oklch(61% 0.010 53)",
+          "oklch(72% 0.010 53)",
+          "oklch(84% 0.010 53)",
+          "oklch(95% 0.010 53)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(26% 0.000 0)",
+          "oklch(38% 0.000 0)",
+          "oklch(49% 0.000 0)",
+          "oklch(61% 0.000 0)",
+          "oklch(72% 0.000 0)",
+          "oklch(84% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "hurt": {
+        "role": "neutral",
+        "displayName": "Hurt Red",
+        "canonical": "#c8102e",
+        "tonalRamp": [
+          "oklch(15% 0.061 22)",
+          "oklch(26% 0.105 22)",
+          "oklch(38% 0.153 22)",
+          "oklch(49% 0.197 22)",
+          "oklch(61% 0.207 22)",
+          "oklch(72% 0.173 22)",
+          "oklch(84% 0.087 22)",
+          "oklch(95% 0.023 22)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titles on the home and join pages."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles. 30px on a phone."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Headings inside a panel."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Rules and facts."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button labels."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Ability marks, state words and counts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "aim-mark",
+        "value": "0 0 0 3px #ffffff, 0 0 0 6px #17120f",
+        "purpose": "Marks what can be hit. White inside black shows on all five inks."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-snap",
+        "value": "cubic-bezier(0.2, 1.5, 0.4, 1)",
+        "purpose": "Overshoots and settles. Used by buttons, the shelf and new cards."
+      },
+      {
+        "name": "snap-in",
+        "value": "320ms var(--ease-snap)",
+        "purpose": "New cards, a chosen box and the result."
+      },
+      {
+        "name": "ready",
+        "value": "1.2s ease-in-out 3",
+        "purpose": "End turn bounces when no moves are left."
+      },
+      {
+        "name": "floater",
+        "value": "1.3s ease-out both",
+        "purpose": "Damage and gains float up."
+      },
+      {
+        "name": "fall",
+        "value": "900ms ease-in forwards",
+        "purpose": "A knocked-out monster drops."
+      },
+      {
+        "name": "speech",
+        "value": "4s ease-out both",
+        "purpose": "A reaction shows, then fades."
+      },
+      {
+        "name": "pour",
+        "value": "1.8s cubic-bezier(0.3, 0, 0.7, 1) both",
+        "purpose": "Cereal falls after a win."
+      },
+      {
+        "name": "ink-flood",
+        "value": "300ms",
+        "purpose": "The page changes to the chosen ink."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Main Button",
+      "kind": "button",
+      "refersTo": "button-main",
+      "description": "The next useful action.",
+      "html": "<button class=\"ds-btn-main\">Play a friend</button>",
+      "css": ".ds-btn-main { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--color-plate); border-radius: 8px; padding: 8px 20px; background: var(--color-plate); color: var(--color-panel); font: 800 16px/1.25 var(--font-label); cursor: pointer; transition: transform 200ms var(--ease-snap), background-color 200ms var(--ease-snap); } .ds-btn-main:hover { background: color-mix(in oklab, var(--color-plate) 85%, transparent); } .ds-btn-main:active { transform: scale(0.95); } .ds-btn-main:disabled { opacity: 0.5; } .ds-btn-main:focus-visible { outline: 4px solid var(--color-plate); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-main { transition: none; } }"
+    },
+    {
+      "name": "Plain Button",
+      "kind": "button",
+      "refersTo": "button-plain",
+      "description": "The other choices. Hover turns yellow.",
+      "html": "<button class=\"ds-btn-plain\">Easy computer</button>",
+      "css": ".ds-btn-plain { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--color-plate); border-radius: 8px; padding: 8px 20px; background: var(--color-panel); color: var(--color-plate); font: 800 16px/1.25 var(--font-label); cursor: pointer; transition: transform 200ms var(--ease-snap), background-color 200ms var(--ease-snap); } .ds-btn-plain:hover { background: var(--color-storm); } .ds-btn-plain:active { transform: scale(0.95); } .ds-btn-plain:disabled { opacity: 0.5; } .ds-btn-plain:focus-visible { outline: 4px solid var(--color-plate); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-btn-plain { transition: none; } }"
+    },
+    {
+      "name": "Game Code Field",
+      "kind": "input",
+      "refersTo": "code-input",
+      "description": "Takes the 6 numbers of a game code.",
+      "html": "<label class=\"ds-code\"><span>Got a game code?</span><input inputmode=\"numeric\" maxlength=\"6\" placeholder=\"6 numbers\"></label>",
+      "css": ".ds-code { display: grid; gap: 4px; max-width: 240px; color: var(--color-plate); font: 700 14px/1.43 var(--font-label); } .ds-code input { height: 48px; min-width: 0; border: 2px solid var(--color-plate); border-radius: 8px; padding: 0 12px; background: var(--color-panel); color: var(--color-plate); font: 800 18px/1.5 var(--font-label); font-variant-numeric: tabular-nums; } .ds-code input::placeholder { color: color-mix(in oklab, var(--color-plate) 65%, transparent); } .ds-code input:focus-visible { outline: 4px solid var(--color-plate); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ability Mark",
+      "kind": "chip",
+      "refersTo": "ability-mark",
+      "description": "An ability icon with its name.",
+      "html": "<span class=\"ds-ability\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/></svg>Guard</span>",
+      "css": ".ds-ability { display: inline-flex; align-items: center; gap: 4px; border-radius: 4px; padding: 2px 6px; background: var(--color-plate); color: var(--color-panel); font: 700 12px/1.333 var(--font-label); } .ds-ability svg { width: 14px; height: 14px; }"
+    },
+    {
+      "name": "Fact Panel",
+      "kind": "card",
+      "refersTo": "fact-panel",
+      "description": "White facts, ruled like a nutrition label.",
+      "html": "<section class=\"ds-facts\"><h2>How to play</h2><div><h3>Pay energy to play a monster</h3><p>You get 1 more energy every turn.</p></div></section>",
+      "css": ".ds-facts { border: 2px solid var(--color-plate); border-radius: 12px; padding: 32px; background: var(--color-panel); color: var(--color-plate); font: 400 16px/1.5 var(--font-label); } .ds-facts h2 { margin: 0 0 16px; font: 400 36px/1.25 var(--font-display); } .ds-facts div { border-top: 10px solid var(--color-plate); padding-top: 24px; } .ds-facts h3 { margin: 0; font-size: 18px; font-weight: 800; line-height: 1.375; } .ds-facts p { margin: 0; }"
+    },
+    {
+      "name": "Monster Tile, Ready",
+      "kind": "custom",
+      "description": "A monster on the board. The white square stands in for its art.",
+      "html": "<button class=\"ds-tile\" aria-label=\"Bouncy Bloppler. 1 power, 1 health. Ready.\"><span class=\"ds-tile-art\"><span class=\"ds-tile-strip\">Ready</span></span><span class=\"ds-tile-nums\"><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m11 19-6-6\"/><path d=\"m5 21-2-2\"/><path d=\"m8 16-4 4\"/><path d=\"M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5\"/></svg>1</span><span>1<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/></svg></span></span></button>",
+      "css": ".ds-tile { --card: 157px; display: block; width: var(--card); padding: 0; border: 2px solid var(--color-plate); border-radius: 8px; background: var(--color-candy); color: var(--color-plate); text-align: left; cursor: pointer; } .ds-tile-art { position: relative; display: block; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--color-panel); } .ds-tile-strip { position: absolute; inset: auto 0 0; background: var(--color-plate); text-align: center; } .ds-tile-nums { display: flex; justify-content: space-between; padding: 4px 8%; font: 400 clamp(1rem, calc(var(--card) * 0.17), 1.6rem)/1 var(--font-display); } .ds-tile-nums span { display: flex; align-items: center; gap: 0.15em; } .ds-tile-nums svg { width: 0.8em; height: 0.8em; } .ds-tile:focus-visible { outline: 4px solid var(--color-plate); outline-offset: 2px; } .ds-tile-strip { padding: 2px 0; color: var(--color-storm); font: 800 14px/1.25 var(--font-label); }"
+    },
+    {
+      "name": "Monster Tile, Target",
+      "kind": "custom",
+      "description": "A monster the selected card can hit: white ring inside black, plus the result.",
+      "html": "<button class=\"ds-target\" aria-label=\"Pick Bouncy Bloppler, KO! 1 power, 1 health.\"><span class=\"ds-target-art\"><span class=\"ds-target-strip\">KO!</span></span><span class=\"ds-target-nums\"><span><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m11 19-6-6\"/><path d=\"m5 21-2-2\"/><path d=\"m8 16-4 4\"/><path d=\"M9.5 17.5 20.414 6.586A2 2 0 0 0 21 5.172V3h-2.172a2 2 0 0 0-1.414.586L6.5 14.5\"/></svg>1</span><span>1<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"currentColor\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5\"/></svg></span></span></button>",
+      "css": ".ds-target { --card: 157px; display: block; width: var(--card); padding: 0; border: 2px solid var(--color-plate); border-radius: 8px; background: var(--color-candy); color: var(--color-plate); text-align: left; cursor: pointer; margin: 6px; box-shadow: 0 0 0 3px var(--color-panel), 0 0 0 6px var(--color-plate); } .ds-target-art { position: relative; display: block; aspect-ratio: 1; border-radius: 6px 6px 0 0; background: var(--color-panel); } .ds-target-strip { position: absolute; inset: auto 0 0; background: var(--color-plate); text-align: center; } .ds-target-nums { display: flex; justify-content: space-between; padding: 4px 8%; font: 400 clamp(1rem, calc(var(--card) * 0.17), 1.6rem)/1 var(--font-display); } .ds-target-nums span { display: flex; align-items: center; gap: 0.15em; } .ds-target-nums svg { width: 0.8em; height: 0.8em; } .ds-target:focus-visible { outline: 4px solid var(--color-plate); outline-offset: 2px; } .ds-target-strip { padding: 4px 0; color: var(--color-panel); font: 400 20px/1 var(--font-display); }"
+    },
+    {
+      "name": "Cereal Box, Side",
+      "kind": "custom",
+      "description": "A deck that is not chosen, as it shows on a phone.",
+      "html": "<label class=\"ds-box\"><input type=\"radio\" name=\"ds-deck\" aria-label=\"Candy deck\"><svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M10 7v10.9\"/><path d=\"M14 6.1V17\"/><path d=\"M16 7V3a1 1 0 0 1 1.707-.707 2.5 2.5 0 0 0 2.152.717 1 1 0 0 1 1.131 1.131 2.5 2.5 0 0 0 .717 2.152A1 1 0 0 1 21 8h-4\"/><path d=\"M16.536 7.465a5 5 0 0 0-7.072 0l-2 2a5 5 0 0 0 0 7.07 5 5 0 0 0 7.072 0l2-2a5 5 0 0 0 0-7.07\"/><path d=\"M8 17v4a1 1 0 0 1-1.707.707 2.5 2.5 0 0 0-2.152-.717 1 1 0 0 1-1.131-1.131 2.5 2.5 0 0 0-.717-2.152A1 1 0 0 1 3 16h4\"/></svg><span>Candy</span></label>",
+      "css": ".ds-box { position: relative; display: flex; width: 36px; height: 320px; flex-direction: column; align-items: center; justify-content: space-between; border: 2px solid var(--color-plate); border-radius: 6px 6px 4px 4px; padding: 12px 0; background: var(--color-candy); color: var(--color-plate); cursor: pointer; transition: transform 300ms var(--ease-snap); } .ds-box input { position: absolute; inset: 0; margin: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; } .ds-box svg { width: 24px; height: 24px; } .ds-box span { transform: rotate(180deg); writing-mode: vertical-rl; font: 400 20px/1 var(--font-display); } .ds-box:hover { transform: translateY(-8px); } .ds-box:has(:focus-visible) { outline: 4px solid var(--color-plate); outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-box { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cereal Aisle",
+    "overview": "Five decks are five cereals. A player takes a box off the shelf, and the match plays on the back of the box. The game looks like flat packaging: one ink per monster type over whole regions, one black for all type and rules, and white panels for facts.\n\nThe monster art is the only shaded, detailed thing on screen. Everything around it stays flat so the art leads.\n\nThis system covers the game: the home shelf, lesson, join page, match board and parents page. Its source is `components/game/`, with tokens in the \"The game\" block of `assets/globals.css`. The game has one look and does not change with the light or dark theme.\n\n**The gallery is separate.** `/monsters` is the older gallery. It keeps the stock shadcn look: purple primary, Inter, light and dark themes. Do not carry its tokens into the game, or the game's into it.",
+    "keyCharacteristics": [
+      "The page takes the ink of the chosen deck.",
+      "Black type and 2px black rules on flat color.",
+      "White panels, ruled like a nutrition label.",
+      "States are printed as words.",
+      "Changes snap, overshoot a little and settle."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink, One Type Rule",
+        "body": "An ink that fills a deck's region or card names its type. Show the type's icon or name with it, because the color alone is not enough.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black On Ink Rule",
+        "body": "Text on an ink is always plate. White on the inks reaches 2.5:1 at best.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Rule",
+        "body": "A state always carries a word, never only a color: \"Ready\", \"Resting\", \"Asleep\", \"KO!\", \"Their turn\". A playable hand card is the one state without a visible word. Its coin turns yellow, the card rises, and screen readers hear \"You can play it.\"",
+        "section": "colors"
+      },
+      {
+        "name": "The One Card Size Rule",
+        "body": "The card width, `--card`, is set once on the board: `clamp(4rem, min(21.5vw, 17.5dvh), 10.5rem)`. Tiles, empty spots and hand cards all use it. The numbers on a tile and the height of the hand tray derive from it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Target Mark Rule",
+        "body": "A target mark is a white ring inside a black ring, because it must hold on all five inks. White alone fades on yellow (1.4:1), and black alone runs into the card's own black border. Never swap in a type color. The mark comes with the result in words or numbers.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do set a type's color with `data-ink` and `var(--ink)`.",
+      "Do put a word on every state.",
+      "Do use the target mark for anything that can be hit.",
+      "Do size board parts from `--card`.",
+      "Do use `GameButton` for every button-shaped action.",
+      "Do keep touch targets at least 44px tall.",
+      "Do keep the monster art as it is."
+    ],
+    "donts": [
+      "Don't put white text or red text on an ink.",
+      "Don't use a color alone to show a type or a state.",
+      "Don't add drop shadows, gradient shading or glows.",
+      "Don't use shadcn's theme colors in the game.",
+      "Don't add motion without a reduced-motion version."
+    ]
+  }
+}

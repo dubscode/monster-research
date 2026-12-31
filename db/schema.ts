@@ -8,6 +8,8 @@ import {
   timestamp
 } from 'drizzle-orm/pg-core';
 
+import type { Game, Player } from '@/lib/game/rules';
+import type { Reactions } from '@/lib/game/reactions';
 import { sql } from 'drizzle-orm';
 
 const id = text('id')
@@ -67,4 +69,27 @@ export const tokenLogs = pgTable('token_logs', {
   generatedObject: jsonb('generated_object')
 });
 
+export const matches = pgTable(
+  'matches',
+  {
+    id,
+    createdAt,
+    movedAt: timestamp('moved_at', { withTimezone: true })
+      .notNull()
+      .defaultNow(),
+    code: text('code').notNull().unique(),
+    version: integer('version').notNull().default(0),
+    hostId: text('host_id').notNull(),
+    guestId: text('guest_id'),
+    host: jsonb('host').$type<Player>().notNull(),
+    game: jsonb('game').$type<Game>(),
+    reactions: jsonb('reactions')
+      .$type<Reactions>()
+      .notNull()
+      .default([null, null])
+  },
+  (table) => [index('matches_created_at_idx').on(table.createdAt)]
+);
+
 export type Monster = typeof monsters.$inferSelect;
+export type Match = typeof matches.$inferSelect;
