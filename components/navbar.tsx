@@ -1,3 +1,4 @@
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ModeToggle } from '@/components/mode-toggle';
 import { SignInOrOut } from '@/components/auth/sign-in-or-out';
@@ -13,6 +14,9 @@ export function Navbar() {
             </Link>
           </div>
           <div className='flex items-center space-x-4'>
+            <Button asChild>
+              <Link href='/'>Play the game</Link>
+            </Button>
             <ModeToggle />
             <SignInOrOut />
           </div>

@@ -1,48 +1,30 @@
-# Monster Research Incorporated
+# Monster Research
 
 ![Monster Example](/assets/mirthful-zephyrkin.png?height=300&width=300)
 
-Monster Research Incorporated is a Next.js application that displays and ranks unique monsters that were generated with AI. This project was created as a submission for [LWJ Web Dev Challenge Hackathon 4: Monsters!](https://www.learnwithjason.dev/blog/web-dev-challenge-hackathon-monsters).
+Monster Research is a card game for two players, made for middle schoolers. Pick one of five monster decks, then play a friend with a 6-number code or play the computer. There is no sign-up and no chat.
 
-## Features
+The monsters were generated with AI for [LWJ Web Dev Challenge Hackathon 4: Monsters!](https://www.learnwithjason.dev/blog/web-dev-challenge-hackathon-monsters). The original gallery, votes and leaderboard are at `/monsters`.
 
-- A collection of monsters generated with OpenAI's GPT and DALL-E
-- Real-time leaderboard and monster carousel
-- User authentication with Clerk
-- Neon Postgres database with Drizzle ORM
-- Monster images stored in Vercel Blob, with a copy of every image in `backups/monster-images`
-- User voting system (authenticated users only)
+## The game
 
-![Dashboard](/assets/dashboard.png?height=600&width=800)
+- Each player starts with 20 hearts. The first one at 0 loses.
+- You get 1 more energy every turn. Spend it to play monsters, up to 4 at a time.
+- A monster rests for one turn, then it can attack once a turn.
+- Candy beats Dream, Dream beats Cosmic, Cosmic beats Wild, Wild beats Storm, and Storm beats Candy. A monster does 1 extra damage to the type it beats.
+- `/learn` is a practice match with tips.
 
-## Tech Stack
+## How it is built
 
-- **Frontend**: Next.js
-- **Authentication**: Clerk
-- **Hosting**: Vercel
-- **Database**: Neon Postgres with Drizzle ORM
-- **File Storage**: Vercel Blob
+- **`lib/game/`** holds the cards, the rules and the computer player. It has no framework code, so the same rules run in the browser, on the server and in the tests.
+- **Matches against the computer** run in the browser. Nothing is stored.
+- **Live matches** are rows in the `matches` table. The server checks every move, and each browser asks for news about once a second. `viewFor` in `lib/game/rules.ts` decides what a player may see. The other hand and both draw piles never leave the server.
+- **Players** are a random ID in an httpOnly cookie. `/privacy` tells parents what is kept. A daily Vercel cron calls `/api/cleanup`, which deletes matches after 7 days.
+- **Card art** is in `public/cards`. `backups/monster-images` holds the full-size copy of every monster.
 
-## How It Works
+To change a card, edit `lib/game/cards.ts` and run `pnpm test`. One test plays thousands of matches and fails when a deck wins too often.
 
-1. **Monster Generation**:
-
-   - The monsters and their images were generated with OpenAI's GPT and DALL-E. The app no longer generates new ones
-
-2. **Data Storage**:
-
-   - Generated monsters and their metadata are stored in Neon Postgres
-   - Monster images are stored in Vercel Blob
-   - `backups/monster-images` holds a copy of each image, named by monster ID
-
-3. **User Interface**:
-
-   - The app displays a leaderboard and a carousel of generated monsters
-
-4. **User Interaction**:
-   - Users must authenticate using Clerk to participate
-   - Authenticated users can vote monsters up or down
-   - Votes affect the monster's position on the leaderboard
+The site uses Next.js, Neon Postgres with Drizzle ORM, Clerk for votes on `/monsters`, and Vercel for hosting and gallery images.
 
 ## Getting Started
 

@@ -33,6 +33,147 @@
   --radius-sm: calc(var(--radius) - 4px);
 }
 
+/* The game: flat packaging inks, one black plate, white fact panels. */
+@theme {
+  --font-display: var(--font-dela), sans-serif;
+  --font-label: var(--font-libre), sans-serif;
+  --color-plate: #17120f;
+  --color-panel: #ffffff;
+  --color-candy: #ff76a8;
+  --color-dream: #b99aff;
+  --color-cosmic: #62a6ff;
+  --color-wild: #43d075;
+  --color-storm: #ffd326;
+  --color-hurt: #c8102e;
+  --ease-snap: cubic-bezier(0.2, 1.5, 0.4, 1);
+  --animate-snap-in: snap-in 320ms var(--ease-snap);
+  --animate-ready: ready 1.2s ease-in-out 3;
+  --animate-floater: floater 1.3s ease-out both;
+  --animate-fall: fall 900ms ease-in forwards;
+  --animate-speech: speech 4s ease-out both;
+  --animate-pour: pour 1.8s cubic-bezier(0.3, 0, 0.7, 1) both;
+
+  @keyframes snap-in {
+    from {
+      transform: translateY(18%) scale(0.86);
+    }
+  }
+  @keyframes ready {
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes floater {
+    from {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(0.6);
+    }
+    15% {
+      opacity: 1;
+      transform: translate(-50%, -20%) scale(1.15);
+    }
+    75% {
+      opacity: 1;
+      transform: translate(-50%, -60%);
+    }
+    to {
+      opacity: 0;
+      transform: translate(-50%, -90%);
+    }
+  }
+  @keyframes fall {
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(20%) rotate(12deg) scale(0.7);
+      visibility: hidden;
+    }
+  }
+  @keyframes speech {
+    from {
+      transform: scale(0.6);
+    }
+    6% {
+      transform: none;
+    }
+    92% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+  @keyframes pour {
+    from {
+      transform: translateY(-20vh) rotate(0);
+    }
+    to {
+      transform: translateY(110vh) rotate(260deg);
+    }
+  }
+}
+
+/* A region takes the ink of a monster type. */
+[data-ink='candy'] {
+  --ink: var(--color-candy);
+}
+[data-ink='dream'] {
+  --ink: var(--color-dream);
+}
+[data-ink='cosmic'] {
+  --ink: var(--color-cosmic);
+}
+[data-ink='wild'] {
+  --ink: var(--color-wild);
+}
+[data-ink='storm'] {
+  --ink: var(--color-storm);
+}
+
+.game {
+  --focus: var(--color-plate);
+
+  :focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: var(--color-plate);
+    color: var(--color-storm);
+  }
+  /* Floating numbers still show, but they do not move. */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-floater,
+    .animate-speech,
+    .animate-fall {
+      animation-timing-function: step-end;
+    }
+  }
+}
+
+/* Marks what can be hit. White inside black shows on all five inks. */
+@utility aim-mark {
+  box-shadow:
+    0 0 0 3px var(--color-panel),
+    0 0 0 6px var(--color-plate);
+}
+
+/* The perforation where a box tears open. */
+@utility tear-line {
+  background-image: radial-gradient(
+    circle,
+    var(--color-plate) 0 2.5px,
+    transparent 3px
+  );
+  background-size: 14px 6px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
 @layer base {
   :root {
     --background: 0 0% 100%;

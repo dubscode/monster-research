@@ -18,7 +18,7 @@ export async function vote(id: string, kind: 'safe' | 'dangerous') {
     .set({ [column]: sql`${monsters[column]} + 1` })
     .where(eq(monsters.id, id));
 
-  revalidatePath('/');
+  revalidatePath('/monsters');
 }
 
 export async function loadDossier(id: string) {

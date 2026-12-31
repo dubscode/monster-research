@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import { ThumbsDown, ThumbsUp } from 'lucide-react';
-import { loadDossier, vote } from '@/app/actions';
+import { loadDossier, vote } from '@/app/monsters/actions';
 
 import { Button } from '@/components/ui/button';
 import Image from 'next/image';
